@@ -1,64 +1,34 @@
-## Identitas Mahasiswa
+# Tugas 3 Laravel - REST API
 
-- **Nama:** Muhammad Amir Al Aqwa
-- **Kampus:** STT Terpadu Nurul Fikri
-- **Semester:** 6
+Tugas ini berfokus pada migrasi aplikasi Laravel dari Web-based (dengan View/Blade) menjadi REST API. Seluruh routing telah dipindahkan ke `routes/api.php` dan output data disajikan dalam format JSON.
 
-# Tugas 2 Laravel - Pemrograman Web 2
+## Fitur Utama
+- **REST API Books**: Menampilkan daftar buku beserta relasi author-nya.
+- **REST API Authors**: Menampilkan daftar seluruh penulis.
+- **JSON Response**: Menggunakan format response standard API.
+- **No Views**: Menghapus file view untuk fokus pada pengembangan backend.
 
-Tugas ini mendemonstrasikan implementasi dasar framework Laravel meliputi **Migration**, **Seeder**, **Eloquent Model**, **Controller**, dan **Blade View** dengan studi kasus daftar koleksi buku.
+## Persiapan
+1. Clone repository ini.
+2. Jalankan `composer install`.
+3. Lakukan konfigurasi `.env` dan jalankan `php artisan migrate --seed`.
+4. Jalankan server dengan `php artisan serve`.
 
-## 🛠️ Prasyarat
-- PHP >= 8.2
-- Composer
-- MySQL/MariaDB
+## Dokumentasi API & Testing (Postman)
 
-## 📌 Fitur Utama
-- **Migration**: Schema database untuk tabel `authors` dan `books`.
-- **Seeder**: Pengisian data dummy otomatis untuk 2 Author dan 8 Buku (Termasuk seri Bumi - Tere Liye).
-- **Eloquent Relationship**: Relasi One-to-Many antara Author dan Book.
-- **UI/UX**: Tampilan tabel responsif dengan CSS internal pada halaman library.
+### 1. Get All Books
+- **Endpoint**: `GET /api/books`
+- **Deskripsi**: Mengambil semua data buku.
+- **Preview 200 OK**:
+![Preview Books](img/books.png)
 
-## 📁 Struktur File Penting
-- `app/Models/Genre.php`
-- `app/Models/Author.php`
-- `app/Http/Controllers/LibraryController.php`
-- `resources/views/library.blade.php`
-- `routes/web.php`
+### 2. Get All Authors
+- **Endpoint**: `GET /api/authors`
+- **Deskripsi**: Mengambil semua data penulis.
+- **Preview 200 OK**:
+![Preview Authors](img/authors.png)
 
-## 💻 Cara Menjalankan
-1. **Clone Repository**
-   ```bash
-   git clone https://github.com/Minkqwqw/Tugas-2-Laravel.git
-   cd tugas-2-laravel
-   ```
-2. **Install Dependencies**
-   ```bash
-   composer install
-   ```
-3. **Konfigurasi Environment**
-     ```bash
-     php artisan key:generate
-     ```
-4. **Generate App Key**
-   ```bash
-   php artisan key:generate
-   ```
-5. **Run Server**
-   ```bash
-   php artisan serve
-   ```
-   Akses melalui browser ```http://localhost:8000```
-
-## 📂 Struktur Penting
-- app/Models/ : Logika bisnis dan relasi database.
-- database/migrations/ : Blueprint struktur tabel.
-- database/seeders/ : Pengisian data awal database.
-- app/Http/Controllers/LibraryController.php : Penghubung data ke view.
-- resources/views/library.blade.php : Tampilan antarmuka user.
-
-## Preview Output
-
-### Hasil Akhir
-
-![Halaman Hasil Akhir](./img/image.png)
+## Struktur Folder Penting
+- `app/Http/Controllers/BookController.php`: Logic API untuk Buku.
+- `app/Http/Controllers/AuthorController.php`: Logic API untuk Author.
+- `routes/api.php`: Definisi endpoint API.
